@@ -11,6 +11,17 @@ can be found in [here](https://github.com/DHI/Mike1D-SDK-examples/releases) and 
 * data: A bit of test data to play around with. Used by the examples in DHI.Mike1D.Examples.
 * m1daExamples: Examples of how to build up a MIKE 1D Additional parameter file, to automatically load and configure plugins.
 
+# NuGet packages
+The examples use the MIKE 1D API from these NuGet packages on nuget.org:
+
+* [DHI.Mike1D](https://www.nuget.org/packages/DHI.Mike1D): the MIKE 1D engine and API.
+* [DHI.MikeCore](https://www.nuget.org/packages/DHI.MikeCore): MIKE core libraries for reading DFS and PFS files, EUM units, projections and maps.
+* [DHI.Mike.Install](https://www.nuget.org/packages/DHI.Mike.Install): finds the installed MIKE software and loads its assemblies at run time (`MikeImport.Setup`).
+
+The first number of a package version is the MIKE release: 23 = 2025, 24 = 2026, 25 = 2027.
+Use the release or branch of this repository that matches your MIKE version.
+The number in `MikeImport.Setup(25, ...)` in the code selects which installed MIKE release is used, so it must match the package version too.
+
 # MIKE 1D API
 An introduction to the MIKE 1D API can be found on:
 

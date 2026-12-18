@@ -20,8 +20,8 @@
 
 	<ItemGroup>
 		<PackageReference Include="DHI.Mike.Install" Version="1.0.1" />
-		<PackageReference Include="DHI.Mike1D" Version="24.1.2" />
-		<PackageReference Include="DHI.MikeCore" Version="24.1.2" />
+		<PackageReference Include="DHI.Mike1D" Version="25.0.3" />
+		<PackageReference Include="DHI.MikeCore" Version="25.0.3" />
 		<PackageReference Include="NUnit" Version="4.1.0" />
 		<PackageReference Include="NUnit3TestAdapter" Version="4.5.0" />
 		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
