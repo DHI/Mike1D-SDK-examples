@@ -67,10 +67,7 @@ namespace DHI.Mike1D.Examples.Scripts
 
 
     /// <summary>
-    /// Set Catchment Discharge time step to 30 minutes.
-    /// <para>
-    /// This can be used to set another timestep for CD than for RR
-    /// </para>
+    /// Disable LID reporting, by removing the report file path from all LIDs.
     /// </summary>
     [Script]
     public void DisableLidReporting(Mike1DData mike1DData)

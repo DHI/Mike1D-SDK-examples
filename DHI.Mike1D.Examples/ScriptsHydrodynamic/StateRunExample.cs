@@ -26,7 +26,7 @@ namespace DHI.Mike1D.Examples.Scripts
     }
 
     /// <summary>
-    /// Setup state output to write out state every 60 minutes for the first 6 hours of the simulation.
+    /// Setup state output to write out state every 60 minutes for the first 10 hours of the simulation.
     /// A new state file will be created for each state output.
     /// </summary>
     [Script]

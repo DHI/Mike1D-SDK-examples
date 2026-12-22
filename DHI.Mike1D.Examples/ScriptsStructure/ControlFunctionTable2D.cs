@@ -86,7 +86,7 @@ namespace DHI.Mike1D.Examples.Scripts
       // Check if file exists
       if (File.Exists(tablePath.FullFilePath))
       {
-        StreamReader sr = new StreamReader(tableFile);
+        StreamReader sr = new StreamReader(tablePath.FullFilePath);
 
         while (true)
         {
@@ -232,7 +232,7 @@ namespace DHI.Mike1D.Examples.Scripts
           // The first argument must be a string containing the table ID
           if (!(arguments[0] is Constant<string>))
           {
-            AddError(ref errors, "Table2DLookup function requires a first argument as a constant string being the table ID");
+            AddError(ref errors, "Table2D function requires a first argument as a constant string being the table ID");
             return null;
           }
           // The next two argument must be of type double

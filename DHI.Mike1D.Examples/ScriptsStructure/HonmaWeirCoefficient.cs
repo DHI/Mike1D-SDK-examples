@@ -22,7 +22,7 @@ namespace DHI.Mike1D.Examples.Scripts
     {
       /// <summary> Weir to update </summary>
       public HonmaWeir Weir;
-      /// <summary> Table containing water levels and weir coefficients </summary>
+      /// <summary> Table containing water depths over the crest and weir coefficients </summary>
       public XYTable Coefficient;
       /// <summary> Getting water level upstream of structure </summary>
       public DDoubleGetter WaterLevelGetter;
@@ -47,7 +47,7 @@ namespace DHI.Mike1D.Examples.Scripts
       // Define which weirs that should be active, and define their table
       Dictionary<string, XYTable> weirIdTable = new Dictionary<string, XYTable>(StringComparer.OrdinalIgnoreCase);
 
-      // For two weirs, provide table wl->weir-Coefficient. This data could be read from a file or similar.
+      // For two weirs, provide table depth over crest->weir-Coefficient. This data could be read from a file or similar.
       weirIdTable.Add("weir loop2", new XYTable(new[] { 0.1, 0.5, 1, 5, 10, }, new[] { 1.1, 1.2, 1.5, 1.6, 1.65 }));
       weirIdTable.Add("weir loop3", new XYTable(new[] { 0.1, 0.5, 1, 5, 10, }, new[] { 0.1, 0.2, 0.5, 0.6, 0.65 }));
 
