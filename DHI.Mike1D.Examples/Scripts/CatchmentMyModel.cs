@@ -89,20 +89,29 @@ namespace DHI.Mike1D.Examples.Scripts
       var c1 = new CatchmentKinematicWave("KW1") { Area =   750, Slope = 0.01, Length = 750.0/50, };
       var c2 = new CatchmentKinematicWave("KW2") { Area = 10000, Slope = 0.03, Length = 10000.0/100, };
 
-      foreach (var c in c1.Surfaces) { c.AreaFraction = 0; }
-      foreach (var c in c2.Surfaces) { c.AreaFraction = 0; }
+      // Surfaces and SubCatchments are first created when the simulation starts,
+      // so the surface data is set through GetSurfaceData.
+      var surfaceTypes = new[]
+      {
+        CatchmentKinematicWave.SurfaceType.ImperviousSteep,
+        CatchmentKinematicWave.SurfaceType.ImperviousFlat,
+        CatchmentKinematicWave.SurfaceType.PerviousSmall,
+        CatchmentKinematicWave.SurfaceType.PerviousMedium,
+        CatchmentKinematicWave.SurfaceType.PerviousLarge,
+      };
 
-      var subCatchment = c1.SubCatchments[3];
-      subCatchment.AreaFraction = 1.0;
-      subCatchment.AreaFraction = 1.0;
-      subCatchment.ManningM = 65;
-      subCatchment.ManningM = 65;
-      subCatchment.WettingCapacity = 0.05e-3;
-      subCatchment.WettingCapacity = 0.05e-3;
-      subCatchment.StorageCapacity = 2.0e-3;
-      subCatchment.StorageCapacity = 2.0e-3;
-      subCatchment.Infiltration = new Horton() { F0 = 2 * mmph2mps, Fc = 0.5 * mmph2mps, Kwet = 0.0015, Kdry = 3.0e-5 };
-      subCatchment.Infiltration = new Horton() { F0 = 2 * mmph2mps, Fc = 0.5 * mmph2mps, Kwet = 0.0015, Kdry = 3.0e-5 };
+      foreach (var c in new[] { c1, c2 })
+      {
+        // Use only the pervious medium surface, with the same parameters as the C1 and C2 catchments
+        foreach (var surfaceType in surfaceTypes) { c.GetSurfaceData(surfaceType).AreaFraction = 0; }
+
+        var subCatchment = c.GetSurfaceData(CatchmentKinematicWave.SurfaceType.PerviousMedium);
+        subCatchment.AreaFraction = 1.0;
+        subCatchment.ManningM = 65;
+        subCatchment.WettingCapacity = 0.05e-3;
+        subCatchment.StorageCapacity = 2.0e-3;
+        subCatchment.Infiltration = new Horton() { F0 = 2 * mmph2mps, Fc = 0.5 * mmph2mps, Kwet = 0.0015, Kdry = 3.0e-5 };
+      }
 
       myModels.Add(c1);
       myModels.Add(c2);
@@ -184,7 +193,7 @@ namespace DHI.Mike1D.Examples.Scripts
 
     /// <summary>
     /// Manning number
-    /// Unit: [m^(2/3)/s]
+    /// Unit: [m^(1/3)/s]
     /// </summary>
     public double ManningM { get; set; }
 
@@ -196,7 +205,7 @@ namespace DHI.Mike1D.Examples.Scripts
 
     /// <summary>
     /// The slope of the catchment/channel.
-    /// Unit: [m]
+    /// Unit: [m/m]
     /// </summary>
     public double Slope { get; set; }
 

@@ -141,7 +141,7 @@ namespace DHI.Mike1D.Examples.Scripts
             else
             {
               reachData[j] = hgp.WaterVolumeNp1;
-              sum += hgp.WaterLevelNp1;
+              sum += hgp.WaterVolumeNp1;
             }
           }
         }

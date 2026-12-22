@@ -33,7 +33,7 @@ namespace DHI.Mike1D.Examples.Scripts
     /// <param name="mike1DData">MIKE 1D data object, must be present in the argument list</param>
     /// <param name="diagnostics">If adding a diagnostics object to the argument list,
     ///                           it can be used to put messages to the MIKE 1D setup log file</param>
-    /// <param name="addWaterDepth">User defined parameter, whether to output water level or not. </param>
+    /// <param name="addWaterDepth">User defined parameter, whether to output water depth or not. </param>
     /// <param name="alpha">User defined parameter, the value of the alpha parameter</param>
     [Script]
     public void ModifySetup(Mike1DData mike1DData, IDiagnostics diagnostics, bool addWaterDepth = false, double alpha = 1.0)
