@@ -8,6 +8,7 @@ can be found in [here](https://github.com/DHI/Mike1D-SDK-examples/releases) and 
 
 ## Content
 * DHI.Mike1D.Examples: Various C# examples of working with MIKE 1D, plugins and scripts.
+  The [ApiExamples](DHI.Mike1D.Examples/ApiExamples) folder shows how to use the MIKE 1D API from your own program.
 * data: A bit of test data to play around with. Used by the examples in DHI.Mike1D.Examples.
 * m1daExamples: Examples of how to build up a MIKE 1D Additional parameter file, to automatically load and configure plugins.
 
