@@ -1,1 +1,1 @@
-copy ..\..\DHI.Mike1D.Examples\Scripts\ControlFunctionTable2D.cs UnitFlowControlFunction.cs /y 
+copy ..\..\DHI.Mike1D.Examples\ScriptsStructure\ControlFunctionTable2D.cs UnitFlowControlFunction.cs /y 

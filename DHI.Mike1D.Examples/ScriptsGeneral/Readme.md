@@ -1,6 +1,7 @@
 # Scripts
-This folder contains a number of examples of scripts that can be loaded
-and executed by the MIKE 1D engine.
+This folder describes how to enable and write scripts that are loaded
+and executed by the MIKE 1D engine. The example scripts are sorted by topic in the
+ScriptsHydrodynamic, ScriptsStructure, ScriptsRainfallRunoff and ScriptsResult folders.
 
 ## Enable a script
 To enable a script there are different options:

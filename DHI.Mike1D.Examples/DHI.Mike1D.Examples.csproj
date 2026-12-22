@@ -15,7 +15,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<Compile Remove="Scripts\MU-RRScripts.mu.cs" />
+		<Compile Remove="ScriptsRainfallRunoff\MU-RRScripts.mu.cs" />
 	</ItemGroup>
 
 	<ItemGroup>
